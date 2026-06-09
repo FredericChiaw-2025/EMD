@@ -1,7 +1,6 @@
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.Scanner;
 public class Queue {
     Priority P;
@@ -25,7 +24,7 @@ public class Queue {
                         if(R == null){
                             R = r;
                         }else{
-                            R = R.addRegular(r);
+                            R.addRegular(r);
                         }
                     }
                 }else{

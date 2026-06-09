@@ -26,43 +26,47 @@ public class Main {
         }catch(Exception e){
             System.out.println("Main.java: Ambulance.txt: Error");
         }
-        if(ambulance.size() > 0){
-            while(queue.hasCall()){
-                boolean free = false;
-                for(Ambulance a : ambulance){
-                    if(a.isFree()) free = true;
-                }
-                if(free){
-                    do{
-                        Call C = queue.getCall();
-                        Ambulance A = null;
-                        Integer weight = null;
-                        for(Ambulance a : ambulance){
-                            if(a.isFree()){
-                                int i = map.djkastra(a.location,C.location).getPath(true);
-                                if(weight == null || i < weight){
-                                    A = a; weight = i;
+        if(map.isSingleGraph()){
+            if(ambulance.size() > 0){
+                while(queue.hasCall()){
+                    boolean free = false;
+                    for(Ambulance a : ambulance){
+                        if(a.isFree()) free = true;
+                    }
+                    if(free){
+                        do{
+                            Call C = queue.getCall();
+                            Ambulance A = null;
+                            Integer weight = null;
+                            for(Ambulance a : ambulance){
+                                if(a.isFree()){
+                                    int i = map.dijkstra(a.location,C.location).getPath(true);
+                                    if(weight == null || i < weight){
+                                        A = a; weight = i;
+                                    }
                                 }
                             }
-                        }
-                        System.out.printf("Ambulance : Call %s from %s to %s, time : %d. Enter to continue: ",C.call,A.location.name,C.location.name,weight);
-                        sc.nextLine();
-                        A.getCall(C.location, weight);
-                        free = false;
-                        for(Ambulance a : ambulance){
-                            if(a.isFree()) free = true;
-                        }
-                    }while(free);
+                            System.out.printf("Ambulance : Call %s from %s to %s, time : %d. Enter to continue: ",C.call,A.location.name,C.location.name,weight);
+                            sc.nextLine();
+                            A.getCall(C.location, weight);
+                            free = false;
+                            for(Ambulance a : ambulance){
+                                if(a.isFree()) free = true;
+                            }
+                        }while(free);
+                    }
+                    for(Ambulance a : ambulance){
+                        a.go();
+                    }
                 }
-                for(Ambulance a : ambulance){
-                    a.go();
+                if(!queue.hasCall()){
+                    System.out.println("All Call Has Done");
                 }
-            }
-            if(!queue.hasCall()){
-                System.out.println("All Call Has Done");
+            }else{
+                System.out.println("You don't have Ambulance");
             }
         }else{
-            System.out.println("You don't have Ambulance");
+            System.out.println("Your Map is not Complete");
         }
     }
 }

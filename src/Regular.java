@@ -4,9 +4,12 @@ public class Regular {
     public Regular(Call call){
         this.call = call;
     }
-    public Regular addRegular(Regular r){
-        r.next = this;
-        return r;
+    public void addRegular(Regular r){
+        if(next == null){
+            this.next = r;
+        }else{
+            next.addRegular(r);
+        }
     }
     public Regular pop(){
         return next;

@@ -7,8 +7,15 @@ public class Location {
         path = new ArrayList<>();
     }
     public void addPath(Path path){
+        boolean success = true;
         if(path.start == this){
-            this.path.add(path);
+            for(Path p : this.path){
+                if(p.end.name.equals(path.end.name)){
+                    success = false;
+                    if(path.weight < p.weight) p.weight = path.weight;
+                }
+            }
+            if(success)this.path.add(path);
         }
     }
 }

@@ -68,18 +68,52 @@ public class Map {
             System.out.println("");
         }
     }
-    public LinkedList djkastra(Location A, Location B){
-        ArrayList<Path> djkastra = new ArrayList<>();
+    public boolean isSingleGraph(){
+        ArrayList<Location> trash = new ArrayList<>();
+        ArrayList<Location> safe = new ArrayList<>();
+        ArrayList<Location> trashSafe = new ArrayList<>();
+        for(Location l : location){
+            trash.add(l);
+        }
+        safe.add(location.get(0));
+        trash.removeAll(safe);
+        while(safe.size() > 0){
+            for(Location s : safe){
+                for(Path p : s.path){
+                    for(Location t : trash){
+                        if(t == p.end && !trashSafe.contains(t)){
+                            trashSafe.add(t);
+                            break;
+                        }
+                    }
+                }
+            }
+            safe = new ArrayList<>();
+            for(Location l : trashSafe){
+                safe.add(l);
+            }
+            trashSafe = new ArrayList<>();
+            trash.removeAll(safe);
+            if(trash.size() <= 0) break;
+        }
+        if(trash.size() <= 0){
+            return true;
+        }else{
+            return false;
+        }
+    }
+    public LinkedList dijkstra(Location A, Location B){
+        ArrayList<Path> dijkstra = new ArrayList<>();
         ArrayList<LinkedList> nodes = new ArrayList<>();
         Path P = new Path(A,A,0);
-        djkastra.add(P);
+        dijkstra.add(P);
         for(Location l : location){
-            if(l != A) djkastra.add(new Path(A,l,null));
+            if(l != A) dijkstra.add(new Path(A,l,null));
             nodes.add(null);
         }
-        while(P.end != B || djkastra.size() <= 0){
+        while(P.end != B || dijkstra.size() <= 0){
             int i = 0;
-            for(Path p : djkastra){
+            for(Path p : dijkstra){
                 if(p == P){
                     break;
                 }
@@ -87,7 +121,7 @@ public class Map {
             }
             for(Path p : P.end.path){
                 int j = 0;
-                for(Path pp : djkastra){
+                for(Path pp : dijkstra){
                     if(p.end == pp.end){
                         if(pp.weight == null || P.weight + p.weight < pp.weight){
                             pp.weight = P.weight + p.weight;
@@ -99,10 +133,10 @@ public class Map {
                     j++;
                 }
             }
-            djkastra.remove(P);
+            dijkstra.remove(P);
             nodes.remove(nodes.get(i));
             P = null;
-            for(Path p : djkastra){
+            for(Path p : dijkstra){
                 if(p.weight == null){
                 }else if(P == null || p.weight < P.weight){
                     P = p;
@@ -110,7 +144,7 @@ public class Map {
             }
         }
         int k = 0;
-        for(Path p : djkastra){
+        for(Path p : dijkstra){
             if(p == P){
                 break;
             }
