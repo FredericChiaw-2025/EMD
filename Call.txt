@@ -1,0 +1,8 @@
+Heart Attack_1_A
+Minor Car Accident_3_B
+House Fire With Burns_2_C
+Drown_1_C
+Food Poisoning_3_H
+Elder Falling_3_H
+Suicide_2_E
+Major Car Accident_2_D
