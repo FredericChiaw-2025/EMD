@@ -9,6 +9,7 @@ public class Location {
     public void addPath(Path path){
         boolean success = true;
         if(path.start == this){
+            //use shortest direct path between two locations 近路一定要近
             for(Path p : this.path){
                 if(p.end.name.equals(path.end.name)){
                     success = false;

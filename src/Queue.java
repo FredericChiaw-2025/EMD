@@ -12,11 +12,13 @@ public class Queue {
                 int i = Integer.parseInt(c[1]);
                 Location l = map.getLocation(c[2]);
                 if(l != null){
+                    //severity <= 2 == priority else regular severity小于2的是priority queue，其余为regular
                     if(i <= 2){
                         Priority p = new Priority(new Call(c[0],i,l));
                         if(P == null){
                             P = p;
                         }else{
+                            //auto sort 自动排序
                             P = P.addPriority(p);
                         }
                     }else{
@@ -24,6 +26,7 @@ public class Queue {
                         if(R == null){
                             R = r;
                         }else{
+                            //auto queue to last 自动丢到最后
                             R.addRegular(r);
                         }
                     }
@@ -33,8 +36,6 @@ public class Queue {
             }
         }catch(FileNotFoundException e){
             System.out.println("Queue.java: Call.txt: File was not found");
-        }catch(IOException e){
-            System.out.println("Queue.java: Call.txt: Error reading from file");
         }catch(Exception e){
             System.out.println("Queue.java: Call.txt: Error");
         }
@@ -58,10 +59,12 @@ public class Queue {
     }
     public Call getCall(){
         if(P != null){
+            //priority first 紧急呼叫优先
             Call c = P.call;
             P = P.pop();
             return c;
         }else if(R != null){
+            //then regular call 普通呼叫在没有紧急呼叫时调用
             Call c = R.call;
             R = R.pop();
             return c;

@@ -11,6 +11,7 @@ public class Map {
             while(is.hasNextLine()){
                 boolean success = true;
                 String c = is.nextLine();
+                //check if there exists location with same name 检查撞名
                 for(Location l : location){
                     if(l.name.equals(c)) success = false;
                 }
@@ -18,8 +19,6 @@ public class Map {
             }
         }catch(FileNotFoundException e){
             System.out.println("Map.java: Location.txt: File was not found");
-        }catch(IOException e){
-            System.out.println("Map.java: Location.txt: Error reading from file");
         }catch(Exception e){
             System.out.println("Map.java: Location.txt: Error");
         }
@@ -30,6 +29,7 @@ public class Map {
                     if(l.name.equals(c[0])){
                         for(Location ll : location){
                             if(ll.name.equals(c[1])){
+                                //make sure not the same location 确保不是原地tp
                                 if(l != ll){
                                     l.addPath(new Path(l,ll,Integer.parseInt(c[2])));
                                     ll.addPath(new Path(ll,l,Integer.parseInt(c[2])));
@@ -41,11 +41,10 @@ public class Map {
             }
         }catch(FileNotFoundException e){
             System.out.println("Map.java: Path.txt: File was not found");
-        }catch(IOException e){
-            System.out.println("Map.java: Path.txt: Error reading from file");
         }catch(Exception e){
             System.out.println("Map.java: Path.txt: Error");
         }
+        //print matrix 打印矩阵凸
         System.out.print("   ");
         for(Location l : location){
             System.out.printf("%3s",l.name);
@@ -77,7 +76,9 @@ public class Map {
         }
         safe.add(location.get(0));
         trash.removeAll(safe);
+        //check if it is a single complete graph 确保地图不中断
         while(safe.size() > 0){
+            //move all locations in trash connected by either location of s to trashsafe 把trash里被safe链接的点移到trashsafe
             for(Location s : safe){
                 for(Path p : s.path){
                     for(Location t : trash){
@@ -88,14 +89,13 @@ public class Map {
                     }
                 }
             }
-            safe = new ArrayList<>();
-            for(Location l : trashSafe){
-                safe.add(l);
-            }
+            //renew safe to trashsafe remove all location in safe from trash 与safe建立链接的点移除trash
+            safe = trashSafe;
             trashSafe = new ArrayList<>();
             trash.removeAll(safe);
             if(trash.size() <= 0) break;
         }
+        //trash.size <= 0 == graph is complete 地图安全，检测通过
         if(trash.size() <= 0){
             return true;
         }else{
@@ -107,11 +107,13 @@ public class Map {
         ArrayList<LinkedList> nodes = new ArrayList<>();
         Path P = new Path(A,A,0);
         dijkstra.add(P);
+        //null = infinite weight 无限距离
         for(Location l : location){
             if(l != A) dijkstra.add(new Path(A,l,null));
             nodes.add(null);
         }
         while(P.end != B || dijkstra.size() <= 0){
+            //get address of P in dijkstra 获取P的序列号
             int i = 0;
             for(Path p : dijkstra){
                 if(p == P){
@@ -119,6 +121,7 @@ public class Map {
                 }
                 i++;
             }
+            //compare new path and old path 对比距离
             for(Path p : P.end.path){
                 int j = 0;
                 for(Path pp : dijkstra){
@@ -126,6 +129,7 @@ public class Map {
                         if(pp.weight == null || P.weight + p.weight < pp.weight){
                             pp.weight = P.weight + p.weight;
                             LinkedList l = new LinkedList(p,nodes.get(i));
+                            //connect linked list shortest path from A to P to pp 用LinkedList连接到pp的最快路径
                             nodes.set(j,l);
                             break;
                         }
@@ -133,6 +137,7 @@ public class Map {
                     j++;
                 }
             }
+            //removr P from arraylist 移除已经使用过的点
             dijkstra.remove(P);
             nodes.remove(nodes.get(i));
             P = null;
@@ -150,6 +155,7 @@ public class Map {
             }
             k++;
         }
+        //return linked list with shortest path 返回最快路径
         if(nodes.get(k) == null){
             return new LinkedList(null,null);
         }else{
