@@ -1,6 +1,5 @@
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Scanner;
 public class Map {
@@ -25,17 +24,19 @@ public class Map {
         try(Scanner is = new Scanner(new FileInputStream("Path.txt"))){
             while(is.hasNextLine()){
                 String[] c = is.nextLine().split("_");
+                Location A = null;
+                Location B = null;
                 for(Location l : location){
-                    if(l.name.equals(c[0])){
-                        for(Location ll : location){
-                            if(ll.name.equals(c[1])){
-                                //make sure not the same location 确保不是原地tp
-                                if(l != ll){
-                                    l.addPath(new Path(l,ll,Integer.parseInt(c[2])));
-                                    ll.addPath(new Path(ll,l,Integer.parseInt(c[2])));
-                                }
-                            }
-                        }
+                    if(l.name.equals(c[0])){ A = l; break; }
+                }
+                for(Location l : location){
+                    if(l.name.equals(c[1])){ B = l; break; }
+                }
+                //make sure not the same location 确保不是原地tp
+                if(A != null && B != null && A != B){
+                    if(Integer.parseInt(c[2]) > 0){
+                        A.addPath(new Path(A,B,Integer.parseInt(c[2])));
+                        B.addPath(new Path(B,A,Integer.parseInt(c[2])));
                     }
                 }
             }
@@ -66,6 +67,7 @@ public class Map {
             }
             System.out.println("");
         }
+        System.out.println("");
     }
     public boolean isSingleGraph(){
         ArrayList<Location> trash = new ArrayList<>();

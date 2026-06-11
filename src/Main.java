@@ -1,6 +1,5 @@
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Scanner;
 public class Main {
@@ -50,6 +49,7 @@ public class Main {
                             }
                             System.out.printf("Ambulance : Call %s from %s to %s, time : %d. Enter to continue: ",C.call,A.location.name,C.location.name,weight);
                             sc.nextLine();
+                            System.out.println("");
                             //sent call to ambulance 确定救护车后，发布任务
                             A.getCall(C.location, weight);
                             //check if any free ambulance left 检查还有没有剩余可调用救护车

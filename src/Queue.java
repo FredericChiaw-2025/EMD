@@ -1,34 +1,30 @@
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
-import java.io.IOException;
 import java.util.Scanner;
 public class Queue {
-    Priority P;
+    PriorityQueue P;
     Regular R;
     public Queue(Map map){
+        P = new PriorityQueue();
         try(Scanner is = new Scanner(new FileInputStream("Call.txt"))){
             while(is.hasNextLine()){
                 String[] c = is.nextLine().split("_");
                 int i = Integer.parseInt(c[1]);
                 Location l = map.getLocation(c[2]);
-                if(l != null){
+                if(l != null && i > 0){
+                    Call call = new Call(c[0],i,l);
                     //severity <= 2 == priority else regular severity小于2的是priority queue，其余为regular
                     if(i <= 2){
-                        Priority p = new Priority(new Call(c[0],i,l));
-                        if(P == null){
-                            P = p;
-                        }else{
-                            //auto sort 自动排序
-                            P = P.addPriority(p);
-                        }
+                        P.insert(call);
+                        System.out.printf("Prioirty Call : %s at %s(%d)\n",c[0],l.name,i);
                     }else{
-                        Regular r = new Regular(new Call(c[0],i,l));
                         if(R == null){
-                            R = r;
+                            R = new Regular(call);
                         }else{
                             //auto queue to last 自动丢到最后
-                            R.addRegular(r);
+                            R.insert(call);
                         }
+                        System.out.printf("Regular Call : %s at %s\n",c[0],l.name);
                     }
                 }else{
                     System.out.println("Queue.java: Call.txt: Invalid Location");
@@ -39,35 +35,29 @@ public class Queue {
         }catch(Exception e){
             System.out.println("Queue.java: Call.txt: Error");
         }
-        if(P == null){
+        if(!P.peak()){
             System.out.println("You don't have Priority Call");
-        }else{
-            P.print();
         }
         if(R == null){
             System.out.println("You don't have Regular Call");
-        }else{
-            R.print();
         }
+        System.out.println("");
     }
     public boolean hasCall(){
-        if(P == null && R == null){
-            return false;
-        }else{
-            return true;
-        }
+        return P.peak() || R != null;
     }
     public Call getCall(){
-        if(P != null){
+        Call get = P.pop();
+        if(get != null){
             //priority first 紧急呼叫优先
-            Call c = P.call;
-            P = P.pop();
-            return c;
+            System.out.printf("Prioirty Call : %s at %s(%d)\n",get.call,get.location.name,get.severity);
+            return get;
         }else if(R != null){
             //then regular call 普通呼叫在没有紧急呼叫时调用
-            Call c = R.call;
+            get = R.call;
+            System.out.printf("Regular Call : %s at %s\n",get.call,get.location.name);
             R = R.pop();
-            return c;
+            return get;
         }else{
             return null;
         }
