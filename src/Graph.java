@@ -2,9 +2,9 @@ import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.Scanner;
-public class Map {
+public class Graph {
     public ArrayList<Location> location;
-    public Map(){
+    public Graph(){
         location = new ArrayList<>();
         try(Scanner is = new Scanner(new FileInputStream("Location.txt"))){
             while(is.hasNextLine()){

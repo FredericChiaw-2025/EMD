@@ -4,7 +4,7 @@ import java.util.Scanner;
 public class Queue {
     PriorityQueue P;
     Regular R;
-    public Queue(Map map){
+    public Queue(Graph map){
         P = new PriorityQueue();
         try(Scanner is = new Scanner(new FileInputStream("Call.txt"))){
             while(is.hasNextLine()){

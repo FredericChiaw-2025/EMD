@@ -5,7 +5,7 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        Map map = new Map();
+        Graph map = new Graph();
         Queue queue = new Queue(map);
         ArrayList<Ambulance> ambulance = new ArrayList<>();
         try(Scanner is = new Scanner(new FileInputStream("Ambulance.txt"))){
